@@ -6,6 +6,7 @@ import {
   CheckCheck,
   ChevronLeft,
   ChevronRight,
+  HelpCircle,
   LayoutDashboard,
   Menu,
   Plus,
@@ -19,6 +20,7 @@ import {
 import { useDineDeskStore } from '@/stores/useDineDeskStore';
 import { cn } from '@/utils/cn';
 import { Button } from '@/components/ui/button';
+import { DemoGuideDrawer } from '@/components/common/DemoGuideDrawer';
 import { toast } from 'sonner';
 
 // Simple Grid icon for Tables
@@ -69,6 +71,7 @@ export function AppLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
 
   const notifRef = useRef<HTMLDivElement>(null);
@@ -295,6 +298,17 @@ export function AppLayout() {
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setGuideOpen(true)}
+              title="Open Quick Demo Guide"
+              className="h-10 px-2.5 sm:px-3 rounded-xl font-medium"
+            >
+              <HelpCircle className="h-4 w-4 text-[#EA580C]" />
+              <span className="hidden md:inline">Guide</span>
+            </Button>
+
             {!isPOS && (
               <Button
                 size="sm"
@@ -485,6 +499,7 @@ export function AppLayout() {
           </nav>
         )}
       </div>
+      <DemoGuideDrawer open={guideOpen} onClose={() => setGuideOpen(false)} />
     </div>
   );
 }
