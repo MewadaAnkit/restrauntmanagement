@@ -466,7 +466,7 @@ export function BillingPage() {
                   {/* Split Payment */}
                   {paymentMethod === 'split' && (
                     <div className="rounded-xl border border-[#E5E7EB] bg-[#F8F9FB] p-4 space-y-3">
-                      <div className="grid grid-cols-3 gap-2.5">
+                      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                         <div>
                           <label className="mb-1 block text-xs font-semibold text-[#475569]">
                             Cash (₹)

@@ -329,7 +329,7 @@ export function DashboardPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="h-[260px] w-full pt-2">
+            <div className="h-[220px] sm:h-[260px] w-full pt-2">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                   <defs>

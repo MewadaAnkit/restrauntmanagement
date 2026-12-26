@@ -243,7 +243,7 @@ export function AppLayout() {
   );
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#F8F9FB]">
+    <div className="flex h-[100dvh] w-full overflow-hidden bg-[#F8F9FB]">
       {/* Desktop Sidebar */}
       <aside
         className={cn(
@@ -441,11 +441,49 @@ export function AppLayout() {
         <main
           className={cn(
             'flex-1 overflow-y-auto overflow-x-hidden',
-            isPOS ? 'p-0' : 'p-4 sm:p-6'
+            isPOS ? 'p-0' : 'p-4 pb-24 sm:p-6 lg:pb-6'
           )}
         >
           <Outlet />
         </main>
+
+        {/* Mobile Bottom Navigation Bar (hidden on desktop and on POS so View Cart stays clear) */}
+        {!isPOS && (
+          <nav
+            aria-label="Mobile navigation"
+            className="fixed bottom-0 left-0 right-0 z-30 flex h-16 items-center justify-around border-t border-[#E5E7EB] bg-white/95 backdrop-blur-sm px-1 pb-[env(safe-area-inset-bottom)] lg:hidden"
+          >
+            {[
+              { to: '/', label: 'Home', icon: LayoutDashboard, end: true },
+              { to: '/tables', label: 'Tables', icon: FloorIcon, end: false },
+              { to: '/pos', label: 'POS', icon: ShoppingBag, end: false },
+              { to: '/orders', label: 'Orders', icon: ReceiptText, end: false },
+            ].map(({ to, label, icon: Icon, end }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  cn(
+                    'flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium transition-colors',
+                    isActive ? 'text-[#EA580C] font-semibold' : 'text-[#64748B]'
+                  )
+                }
+              >
+                <Icon className="h-5 w-5" />
+                <span>{label}</span>
+              </NavLink>
+            ))}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              className="flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium text-[#64748B] cursor-pointer"
+            >
+              <Menu className="h-5 w-5" />
+              <span>More</span>
+            </button>
+          </nav>
+        )}
       </div>
     </div>
   );

@@ -506,7 +506,7 @@ export function POSPage() {
   );
 
   return (
-    <div className="flex h-[calc(100vh-64px)] w-full overflow-hidden">
+    <div className="flex h-[calc(100dvh-64px)] w-full overflow-hidden">
       {/* LEFT SIDE — 65% Menu Catalogue */}
       <div className="flex min-w-0 flex-1 flex-col lg:w-[65%] overflow-hidden">
         {/* Search & Filters Header */}
@@ -544,7 +544,7 @@ export function POSPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 overflow-x-auto pb-0.5">
+          <div className="flex items-center gap-2 overflow-x-auto pb-0.5 no-scrollbar">
             {/* Diet Filter Pills */}
             {(
               [
@@ -684,7 +684,7 @@ export function POSPage() {
               })}
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-3 sm:grid-cols-3 xl:grid-cols-4">
               {filteredItems.map((item) => {
                 const draft = draftQtyMap[item.id];
                 return (
@@ -795,9 +795,9 @@ export function POSPage() {
         onClose={() => setMobileCartOpen(false)}
         title={orderType === 'takeaway' ? 'Takeaway Order' : `Table ${selectedTable?.number || ''}`}
         subtitle="Review items & send KOT"
-        widthClass="max-w-md"
+        widthClass="max-w-full sm:max-w-md"
       >
-        <div className="-mx-5 -my-4 h-[calc(100vh-80px)]">{CartPanel}</div>
+        <div className="-mx-5 -my-4 h-[calc(100dvh-76px)]">{CartPanel}</div>
       </Drawer>
 
       {/* Visual Table Picker Dialog */}

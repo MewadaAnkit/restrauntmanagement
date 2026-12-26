@@ -80,7 +80,9 @@ export function ReservationsPage() {
   const checkInReservation = useDineDeskStore((s) => s.checkInReservation);
 
   const [selectedDate, setSelectedDate] = useState(() => getTodayISO());
-  const [viewMode, setViewMode] = useState<'list' | 'timeline'>('timeline');
+  const [viewMode, setViewMode] = useState<'list' | 'timeline'>(() =>
+    typeof window !== 'undefined' && window.innerWidth < 768 ? 'list' : 'timeline'
+  );
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | ReservationStatus>('all');
   const [drawerOpen, setDrawerOpen] = useState(false);

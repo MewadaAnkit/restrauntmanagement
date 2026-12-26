@@ -24,6 +24,15 @@
     font-family: var(--font-sans);
     background-color: var(--color-bg);
     color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
   }
 
   h1, h2, h3, .font-display {

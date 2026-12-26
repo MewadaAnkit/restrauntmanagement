@@ -174,7 +174,7 @@ export function OrdersPage() {
         )}
       </div>
 
-      {/* Orders Table */}
+      {/* Orders List (Mobile Card View + Desktop Table View) */}
       {filtered.length === 0 ? (
         <EmptyState
           icon={ReceiptText}
@@ -182,7 +182,66 @@ export function OrdersPage() {
           description="Try clearing search or switching to another status tab."
         />
       ) : (
-        <div className="overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
+        <>
+          {/* Mobile Card View */}
+          <div className="space-y-3 md:hidden">
+            {filtered.slice(0, 60).map((order) => {
+              const kMeta = KITCHEN_STATUS_META[order.kitchenStatus];
+              const pMeta = PAYMENT_STATUS_META[order.paymentStatus];
+              const itemCount = order.items.reduce((s, i) => s + i.quantity, 0);
+
+              return (
+                <div
+                  key={order.id}
+                  onClick={() => setSelectedOrderId(order.id)}
+                  className="rounded-2xl border border-[#E5E7EB] bg-white p-4 space-y-2.5 cursor-pointer active:bg-[#F8F9FB]"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-display text-sm font-bold text-[#172033]">
+                          {order.orderNumber}
+                        </span>
+                        <span className="text-xs font-medium text-[#64748B]">
+                          · {order.type === 'takeaway' ? 'Takeaway' : `Table ${order.tableNumber}`}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs text-[#64748B]">
+                        {order.customerName || 'Walk-in Guest'} · {itemCount} items ·{' '}
+                        {formatISOTime(order.createdAt)}
+                      </p>
+                    </div>
+                    <span className="font-display text-base font-extrabold text-[#172033] tabular-nums shrink-0">
+                      {formatINR(order.totals.grandTotalPaise)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 border-t border-[#F1F5F9] pt-2.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <StatusBadge label={kMeta.label} variant={kMeta.variant} />
+                      <StatusBadge label={pMeta.label} variant={pMeta.variant} />
+                    </div>
+                    {order.paymentStatus !== 'paid' && order.kitchenStatus !== 'cancelled' && (
+                      <Button
+                        size="sm"
+                        className="h-8 px-3 text-xs shrink-0"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigate(`/billing/${order.id}`);
+                        }}
+                      >
+                        <CreditCard className="h-3.5 w-3.5" />
+                        Pay
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop Table View */}
+          <div className="hidden md:block overflow-hidden rounded-2xl border border-[#E5E7EB] bg-white">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[820px] text-left text-sm">
               <thead className="border-b border-[#E5E7EB] bg-[#F8F9FB] text-xs font-semibold uppercase tracking-wide text-[#64748B]">
@@ -294,6 +353,7 @@ export function OrdersPage() {
             </div>
           )}
         </div>
+        </>
       )}
 
       {/* Right-Side Order Details Drawer */}
